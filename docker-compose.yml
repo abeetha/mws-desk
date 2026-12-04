@@ -1,0 +1,23 @@
+services:
+  mws-postgres:
+    image: postgres:16-alpine
+    container_name: mws-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${MWS_DB_NAME:-mws_db}
+      POSTGRES_USER: ${MWS_DB_USER:-mws_app}
+      POSTGRES_PASSWORD: ${MWS_DB_PASSWORD:-mws_dev_pass}
+      TZ: UTC
+    ports:
+      - "${MWS_DB_PORT:-5435}:5432"
+    volumes:
+      - mws_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MWS_DB_USER:-mws_app} -d ${MWS_DB_NAME:-mws_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mws_pgdata:
+    name: mws_pgdata

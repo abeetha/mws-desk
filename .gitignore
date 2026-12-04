@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Backend (Java / Maven)
+mws-api/target/
+mws-api/.mvn/timing.properties
+mws-api/.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# Frontend (Node / Vite / TypeScript)
+mws-frontend/node_modules/
+mws-frontend/dist/
+mws-frontend/dist-ssr/
+mws-frontend/.vite/
+mws-frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Ignore environment-specific files
+.env.*
+!.env.example

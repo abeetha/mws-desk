@@ -1,0 +1,12 @@
+spring:
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
+  datasource:
+    password: ${MWS_DB_PASSWORD:mws_dev_pass}
+
+mws:
+  seed:
+    enabled: ${MWS_SEED_ENABLED:true}
+    demo-password: ${MWS_DEV_DEMO_PASSWORD:}
