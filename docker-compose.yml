@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: ${MWS_DB_NAME:-mws_db}
       POSTGRES_USER: ${MWS_DB_USER:-mws_app}
-      POSTGRES_PASSWORD: ${MWS_DB_PASSWORD:-mws_dev_pass}
+      POSTGRES_PASSWORD: ${MWS_DB_PASSWORD:?Set MWS_DB_PASSWORD in .env or the environment}
       TZ: UTC
     ports:
       - "${MWS_DB_PORT:-5435}:5432"

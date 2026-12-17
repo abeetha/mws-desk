@@ -4,7 +4,7 @@ spring:
       - optional:file:../.env[.properties]
       - optional:file:.env[.properties]
   datasource:
-    password: ${MWS_DB_PASSWORD:mws_dev_pass}
+    password: ${MWS_DB_PASSWORD}
 
 mws:
   seed:
